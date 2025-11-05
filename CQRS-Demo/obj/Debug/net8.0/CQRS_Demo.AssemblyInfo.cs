@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("CQRS_Demo")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+52d10b9f1713d0c7ae27880a6819b225262c37e9")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+2cdef90f2206ca9909aa8f4bbd6f0b9aeee6b2a0")]
 [assembly: System.Reflection.AssemblyProductAttribute("CQRS_Demo")]
 [assembly: System.Reflection.AssemblyTitleAttribute("CQRS_Demo")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

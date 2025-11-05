@@ -1,0 +1,21 @@
+﻿using System.Threading;
+using System.Threading.Tasks;
+using MediatR;
+
+namespace CQRS_Demo.Commands
+{
+    public class CreateProductCommandHandler : IRequestHandler<CreateProductCommand, int>
+    {
+        // TODO: inject repositories/DbContext via constructor
+        public CreateProductCommandHandler()
+        {
+        }
+
+        public Task<int> Handle(CreateProductCommand request, CancellationToken cancellationToken)
+        {
+            // TODO: persist the product and return its generated Id.
+            // Placeholder implementation so the project compiles.
+            return Task.FromResult(1);
+        }
+    }
+}

@@ -1,0 +1,17 @@
+﻿using System;
+using MediatR;
+
+namespace CQRS_Demo.Commands
+{
+    public sealed class CreateProductCommand : IRequest<int>
+    {
+        public string Name { get; }
+        public decimal Price { get; }
+
+        public CreateProductCommand(string name, decimal price)
+        {
+            Name = name;
+            Price = price;
+        }
+    }
+}

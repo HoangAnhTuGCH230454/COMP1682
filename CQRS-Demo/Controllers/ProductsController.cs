@@ -18,10 +18,10 @@ namespace CQRS_Demo.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> Create(CreateProductCommandHandler command)
+        public async Task<IActionResult> Create([FromBody] CreateProductCommand command)
         {
-            var productId = await _mediator.Send(command);
-            return CreatedAtAction(nameof(GetById), new { id = productId }, productId);
+            var createdProduct = await _mediator.Send(command);
+            return CreatedAtAction(nameof(GetById), new { id = createdProduct.Id }, createdProduct);
         }
 
         [HttpGet]
@@ -37,6 +37,25 @@ namespace CQRS_Demo.Controllers
             var product = await _mediator.Send(new GetProductByIdQuery { Id = id });
             if (product == null) return NotFound();
             return Ok(product);
+        }
+
+        [HttpPut("{id}")]
+        public async Task<IActionResult> Update(int id, [FromBody] UpdateProductCommand command)
+        {
+            // Use route id as authoritative identifier to avoid requiring Id in the request body
+            command.Id = id;
+
+            var updated = await _mediator.Send(command);
+            if (updated == null) return NotFound();
+            return Ok(updated);
+        }
+
+        [HttpDelete("{id}")]
+        public async Task<IActionResult> Delete(int id)
+        {
+            var success = await _mediator.Send(new DeleteProductCommand { Id = id });
+            if (!success) return NotFound();
+            return NoContent();
         }
     }
 }
