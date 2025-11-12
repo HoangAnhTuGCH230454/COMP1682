@@ -1,0 +1,46 @@
+name: CI - Express App
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+
+    strategy:
+      matrix:
+        node-version: [18.x, 20.x]  # you can change this if needed
+
+    steps:
+      # 1️⃣ Checkout repo
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # 2️⃣ Setup Node.js
+      - name: Use Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+
+      # 3️⃣ Install dependencies
+      - name: Install dependencies
+        run: |
+          npm ci || npm install
+
+      # 4️⃣ Lint (optional - can be removed if no linter)
+      - name: Lint (placeholder)
+        run: echo "No lint configured"
+
+      # 5️⃣ Run tests (placeholder)
+      - name: Run tests
+        run: echo "No tests yet"
+
+      # 6️⃣ Verify app runs (optional sanity check)
+      - name: Verify app starts
+        run: |
+          node app.js &
+          sleep 3
+          curl -f http://localhost:3000 || exit 1
